@@ -5,7 +5,7 @@ description: A lightweight 12 m aluminum truss footbridge for a gorge in Ithaca
 technologies:
   - LaTeX
   - Github Copilot
-image: /assets/images/coverbridge.png
+image: /assets/images/coverbridge.jpg
 ---
 
 ## Summary
@@ -42,7 +42,7 @@ For this project I designed a pedestrian bridge to go over a 12 m gorge in Ithac
 
 I started by comparing three common truss shapes. All three have six 2 m panels so the load lands on a joint every 2 m.
 
-![Sketches of a Pratt, a Howe and a Warren truss](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/candidates.png)
+![Sketches of a Pratt, a Howe and a Warren truss](https://lidya-b1.github.io/portfolio/assets/images/candidates.png)
 
 I guessed the Pratt would win. Members that get pushed can buckle, and long ones buckle really easily. In a Pratt the long diagonals get pulled instead of pushed, so they can be thin.
 
@@ -50,11 +50,11 @@ I guessed the Pratt would win. Members that get pushed can buckle, and long ones
 
 This is the whole truss, which I used to find the support reactions.
 
-![Free body diagram of the whole truss](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/fbd.png)
+![Free body diagram of the whole truss](https://lidya-b1.github.io/portfolio/assets/images/fbd.png)
 
 These are the joint and section cuts I used to solve for the member forces by hand.
 
-![Free body diagrams of joint L0, joint L1, and a section cut](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/fbd_joints.png)
+![Free body diagrams of joint L0, joint L1, and a section cut](https://lidya-b1.github.io/portfolio/assets/images/fbd_joints.png)
 
 ## Calculations
 
@@ -64,7 +64,7 @@ I wrote up all of my calculations in LaTeX so they are clean and easy to follow.
 
 ## Member forces
 
-![Member forces with tension in blue and compression in orange](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/forces.png)
+![Member forces with tension in blue and compression in orange](https://lidya-b1.github.io/portfolio/assets/images/forces.png)
 
 The bottom of the truss is all in tension and the top is all in compression, kind of like a beam bending. The biggest forces are in the middle. The middle vertical (U3L3) carries almost nothing, but I kept it because it helps brace the top.
 
@@ -96,7 +96,7 @@ Every member passes a factor of safety of 2. Buckling is what controlled the des
 
 To find how much the middle sags, I used the unit load method. You put a pretend 1 unit load at the middle, find the force it causes in every member, and then add up each member's share of the sag. The full table is in the calculation sheet.
 
-![Unit load at the middle joint and the force it causes in each member](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/unitload.png)
+![Unit load at the middle joint and the force it causes in each member](https://lidya-b1.github.io/portfolio/assets/images/unit_load.png)
 
 The middle sags **18.232 mm**, which is under the 25 mm limit. I checked this a second way in Python and got the same number.
 
@@ -112,15 +112,15 @@ I changed one thing at a time to see what helped.
 |---|---|---|---|
 | 1 | Warren, 3 m tall, steel | 192.982 | My first guess, and way too heavy |
 | 2 | Same Warren in aluminum | 93.939 | Aluminum cut the mass in half |
-| 3 | Pratt, Howe and Warren at 2, 2.5 and 3 m | see chart | Pratt was lightest every time |
+| 3 | Pratt, Howe and Warren at 2, 2.5 and 3 m in aluminum | 50.912 to 93.939 | Pratt was lightest every time |
 | 4 | Pratt, 2 m, aluminum | 50.912 | The shortest height was lightest |
 | 5 | Gave the end posts their own tube size | **48.154** | Final design |
 
-I was surprised that the shorter truss was lighter. I thought taller would be better because the top and bottom forces get smaller, but the verticals and diagonals get longer, and longer members need much bigger tubes so they do not buckle. Addiotnally the Pratt beat the Howe every time, they look the same but in the Howe the long diagonals get pushed and need big tubes, while in the Pratt they get pulled and can stay thin.
+I was surprised that the shorter truss was lighter. I thought taller would be better because the top and bottom forces get smaller, but the verticals and diagonals get longer, and longer members need much bigger tubes so they do not buckle. Additionally, the Pratt beat the Howe every time. They look the same, but in the Howe the long diagonals get pushed and need big tubes, while in the Pratt they get pulled and can stay thin.
 
 ## Final design
 
-![Dimensioned drawing of the final truss with tube sizes, an end view and a tube cross section](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/drawing.png)
+![Dimensioned drawing of the final truss with tube sizes, an end view and a tube cross section](https://lidya-b1.github.io/portfolio/assets/images/drawing.png)
 
 ## Recommendations
 
