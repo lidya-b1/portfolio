@@ -5,7 +5,7 @@ description: A lightweight 12 m aluminum truss footbridge for a gorge in Ithaca
 technologies:
   - LaTeX
   - Github Copilot
-image: /assets/images/coverbridge.jpg
+image: /assets/images/coverbridge.jpeg
 ---
 
 ## Summary
