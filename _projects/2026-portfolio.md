@@ -3,18 +3,14 @@ layout: project
 title: Pedestrian Truss Bridge Design
 description: A lightweight 12 m aluminum truss footbridge for a gorge in Ithaca
 technologies:
-  - Statics
-  - Python
   - LaTeX
   - Github Copilot
-featured: true
-image: /assets/images/truss-bridge/hero.png
-imagealt: Drawing of two Pratt trusses joined by a deck over a gorge, with tension members in blue and compression members in orange
+image: /assets/images/coverbridge.png
 ---
 
 ## Summary
 
-For this project I designed a pedestrian bridge to go over a 12 m gorge in Ithaca. The goal was to make it as light as possible while still being safe. I ended up with a **Pratt truss that is 2 m tall, made from 6061-T6 aluminum tubes**. There are two trusses, one on each side, with the walkway in between.
+For this project I designed a pedestrian bridge to go over a 12 m gorge in Ithaca. The goal was to make it as light as possible while still being safe. I ended up with a Pratt truss that is 2 m tall, made from 6061-T6 aluminum tubes. There are two trusses, one on each side, with the walkway in between.
 
 | | Requirement | My design |
 |---|---|---|
@@ -54,7 +50,7 @@ I guessed the Pratt would win. Members that get pushed can buckle, and long ones
 
 This is the whole truss, which I used to find the support reactions.
 
-![Free body diagram of the whole truss](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/fbd_global.png)
+![Free body diagram of the whole truss](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/fbd.png)
 
 These are the joint and section cuts I used to solve for the member forces by hand.
 
@@ -64,9 +60,7 @@ These are the joint and section cuts I used to solve for the member forces by ha
 
 I wrote up all of my calculations in LaTeX so they are clean and easy to follow. This covers the reactions, method of joints, method of sections, stress, buckling, deflection and mass.
 
-![Full calculation sheet written in LaTeX](https://lidya-b1.github.io/portfolio/assets/images/truss-bridge/calculations.png)
-
-I did the hand calculations for the main members, then used Python to solve every joint at once and add in the weight of the members. The Python results matched my hand calculations.
+![Full calculation sheet written in LaTeX](https://lidya-b1.github.io/portfolio/assets/images/truss_calcs.png)
 
 ## Member forces
 
@@ -84,9 +78,7 @@ I compared aluminum and steel.
 | Stiffness (E) | 68.9 GPa | 200 GPa |
 | Density | 2,700 kg/m³ | 7,850 kg/m³ |
 
-Aluminum is about as strong as steel but only about a third of the weight, and it does not rust. That made it the better choice for a light bridge that sits outside all year.
-
-I used hollow round tubes for every member. A tube puts its material far from the center, which makes it much harder to buckle for the same weight. A round tube is also equally strong in every direction.
+Aluminum is about as strong as steel but only about a third of the weight, and it does not rust. That made it the better choice for a light bridge that sits outside all year. I used hollow round tubes for every member. A tube puts its material far from the center, which makes it much harder to buckle for the same weight. A round tube is also equally strong in every direction.
 
 To keep the bridge simple to build, I used only five tube sizes.
 
@@ -124,7 +116,7 @@ I changed one thing at a time to see what helped.
 | 4 | Pratt, 2 m, aluminum | 50.912 | The shortest height was lightest |
 | 5 | Gave the end posts their own tube size | **48.154** | Final design |
 
-Two things surprised me. First, the shorter truss was lighter. I thought taller would be better because the top and bottom forces get smaller, but the verticals and diagonals get longer, and longer members need much bigger tubes so they do not buckle. Second, the Pratt beat the Howe every time. They look the same, but in the Howe the long diagonals get pushed and need big tubes, while in the Pratt they get pulled and can stay thin.
+I was surprised that the shorter truss was lighter. I thought taller would be better because the top and bottom forces get smaller, but the verticals and diagonals get longer, and longer members need much bigger tubes so they do not buckle. Addiotnally the Pratt beat the Howe every time, they look the same but in the Howe the long diagonals get pushed and need big tubes, while in the Pratt they get pulled and can stay thin.
 
 ## Final design
 
@@ -132,8 +124,6 @@ Two things surprised me. First, the shorter truss was lighter. I thought taller 
 
 ## Recommendations
 
-* **Use bolted joints.** Welding aluminum makes it weaker near the weld, so bolted plates at the joints would keep the strength I used in my calculations.
-* **Add bracing between the two trusses.** I only looked at each truss on its own. The top chords need cross bracing so they cannot buckle sideways.
 * **Check the thin tube walls.** Some of the tubes have thin walls for their size, so a slightly thicker wall would add some extra safety against dents.
 * **Add the deck weight.** The deck and railings will add weight. There is room left in the deflection, but the top chord is close to its buckling limit, so it should be checked again once the deck is picked.
 * **Look at other loads.** People walking in step, wind, and snow could all matter for a light bridge like this.
