@@ -84,11 +84,11 @@ To keep the bridge simple to build, I used only five tube sizes.
 
 | Group | Tube (mm) | Mass of one truss (kg) |
 |---|---|---|
-| Top chord | Ø63.5 × 1.6 | 6.721 |
-| End posts | Ø76.2 × 1.6 | 5.727 |
-| Bottom chord | Ø25.4 × 1.6 | 3.876 |
-| Verticals | Ø31.8 × 1.6 | 4.099 |
-| Diagonals | Ø25.4 × 1.6 | 3.654 |
+| Top chord | 63.5 × 1.6 | 6.721 |
+| End posts | 76.2 × 1.6 | 5.727 |
+| Bottom chord | 25.4 × 1.6 | 3.876 |
+| Verticals | 31.8 × 1.6 | 4.099 |
+| Diagonals | 25.4 × 1.6 | 3.654 |
 
 Every member passes a factor of safety of 2. Buckling is what controlled the design. The top chord, end posts and verticals had to be bigger so they would not buckle, while the members in tension were fine with the smallest tube.
 
