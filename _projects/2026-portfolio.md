@@ -60,7 +60,7 @@ These are the joint and section cuts I used to solve for the member forces by ha
 
 I wrote up all of my calculations in LaTeX so they are clean and easy to follow. This covers the reactions, method of joints, method of sections, stress, buckling, deflection and mass.
 
-![Full calculation sheet written in LaTeX](https://lidya-b1.github.io/portfolio/assets/images/truss_calcs.png)
+![Full calculation sheet written in LaTeX](https://lidya-b1.github.io/portfolio/assets/images/truss_calcs.pdf)
 
 ## Member forces
 
